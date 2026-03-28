@@ -24,14 +24,8 @@ export default function WpmChart() {
       if (local.length > 0) {
         setData(local.slice(-20).map((d: any, i: number) => ({ name: `T${i+1}`, wpm: d.netWpm || d.wpm || 0 })));
       } else {
-        // Mock data so the graph doesn't look completely empty if brand new
-        setData([
-          { name: "1", wpm: 50 },
-          { name: "2", wpm: 55 },
-          { name: "3", wpm: 52 },
-          { name: "4", wpm: 60 },
-          { name: "5", wpm: 65 }
-        ]);
+        // Leave empty if no data according to requirement
+        setData([]);
       }
     }
     loadData();

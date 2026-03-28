@@ -1,3 +1,5 @@
+export type KeyStatsType = Record<string, { correct: number, errors: number }>;
+
 export interface TypingResult {
   rawWpm: number;
   netWpm: number;
@@ -6,13 +8,26 @@ export interface TypingResult {
   durationMs: number;
   correctChars: number;
   incorrectChars: number;
+  keyStats?: KeyStatsType;
 }
+
+export const FINGER_MAP: Record<string, string> = {
+  Q: "Left Pinky", A: "Left Pinky", Z: "Left Pinky",
+  W: "Left Ring", S: "Left Ring", X: "Left Ring",
+  E: "Left Middle", D: "Left Middle", C: "Left Middle",
+  R: "Left Index", F: "Left Index", V: "Left Index", T: "Left Index", G: "Left Index", B: "Left Index",
+  Y: "Right Index", H: "Right Index", N: "Right Index", U: "Right Index", J: "Right Index", M: "Right Index",
+  I: "Right Middle", K: "Right Middle", ",": "Right Middle",
+  O: "Right Ring", L: "Right Ring", ".": "Right Ring",
+  P: "Right Pinky", ";": "Right Pinky", "/": "Right Pinky"
+};
 
 export function calculateWpm(
   startTime: number,
   endTime: number,
   correctChars: number,
-  incorrectChars: number
+  incorrectChars: number,
+  keyStats?: KeyStatsType
 ): TypingResult {
   const durationMs = endTime - startTime;
   const durationMins = durationMs / 60000;
@@ -44,6 +59,7 @@ export function calculateWpm(
     errorRate,
     durationMs,
     correctChars,
-    incorrectChars
+    incorrectChars,
+    keyStats
   };
 }

@@ -49,6 +49,7 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
   const correctCharsRef = useRef<number>(0);
   const isFinishedRef = useRef<boolean>(false);
   const currentIndexRef = useRef<number>(0);
+  const keyStatsRef = useRef<Record<string, { correct: number, errors: number }>>({});
 
   useEffect(() => {
     setChars(
@@ -69,6 +70,7 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
     correctCharsRef.current = 0;
     isFinishedRef.current = false;
     currentIndexRef.current = 0;
+    keyStatsRef.current = {};
   }, [text, duration, category]);
 
   // Timer Effect
@@ -100,7 +102,7 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
     if (isFinished && onFinish && startTime) {
       const correctCount = chars.filter(c => c.status === "correct").length;
       const incorrectCount = chars.filter(c => c.status === "incorrect").length;
-      onFinish(calculateWpm(startTime, Date.now(), correctCount, incorrectCount));
+      onFinish(calculateWpm(startTime, Date.now(), correctCount, incorrectCount, keyStatsRef.current));
     }
   }, [isFinished, chars, onFinish, startTime]);
 
@@ -157,6 +159,8 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
             }
             
             if (e.key === expectedChar) {
+              if (!keyStatsRef.current[expectedChar]) keyStatsRef.current[expectedChar] = { correct: 0, errors: 0 };
+              keyStatsRef.current[expectedChar].correct++;
               newChars[currentIndex] = { ...newChars[currentIndex], status: "correct", typed: e.key };
               setCurrentIndex(currentIndex + 1);
               
@@ -165,6 +169,8 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
               }
             } else {
               // Highlight as incorrect
+              if (!keyStatsRef.current[expectedChar]) keyStatsRef.current[expectedChar] = { correct: 0, errors: 0 };
+              keyStatsRef.current[expectedChar].errors++;
               newChars[currentIndex] = { ...newChars[currentIndex], status: "incorrect", typed: e.key };
               
               // Only advance cursor if we haven't hit the consecutive error limit (3)
@@ -208,14 +214,14 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
     let wpmIntensity = 0;
     
     // Smooth LERP state for cursor
-    const cursorX = { val: 0 };
-    const cursorY = { val: 0 };
+    let currentX = -1;
+    let currentY = -1;
 
     const bridgeLoop = () => {
       if (startTimeRef.current && !isFinishedRef.current) {
         // Calculation intensity bridge
         const elapsed = (Date.now() - startTimeRef.current) / 60000;
-        const currentWpm = (correctCharsRef.current / 5) / elapsed;
+        const currentWpm = (correctCharsRef.current / 5) / (elapsed || 0.01);
         wpmIntensity = currentWpm / 120;
         document.documentElement.style.setProperty('--wpm-intensity', wpmIntensity.toFixed(3));
       }
@@ -237,14 +243,20 @@ export default function TypingArea({ text, duration = 30, category, onFinish }: 
         const isFin = isFinishedRef.current;
 
         // --- WRITE PHASE ---
-        // Apply smooth LERP movement
-        gsap.to(cursorX, { val: targetX, duration: 0.15, ease: "power2.out", overwrite: "auto" });
-        gsap.to(cursorY, { val: targetY, duration: 0.15, ease: "power2.out", overwrite: "auto" });
+        // Fast Manual LERP for Framerate-independent elasticity
+        if (currentX === -1) {
+          currentX = targetX;
+          currentY = targetY;
+        } else {
+          // dt ensures consistent tracking speed regardless of 60hz vs 144hz monitors
+          const dt = gsap.ticker.deltaRatio(60); 
+          currentX += (targetX - currentX) * (0.4 * dt);
+          currentY += (targetY - currentY) * (0.4 * dt);
+        }
 
         gsap.set(cursorEl, {
-          x: cursorX.val,
-          y: cursorY.val,
-          // Scale width horizontally based on intensity (Overdrive enabled)
+          x: currentX,
+          y: currentY,
           scaleX: 1 + (currentIntensity * 4), 
           opacity: isFin ? 0 : 1
         });
