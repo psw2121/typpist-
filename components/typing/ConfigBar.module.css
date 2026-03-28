@@ -1,0 +1,70 @@
+.configBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem auto;
+  padding: 0.35rem 1.1rem;
+  border-radius: 10px;
+  width: fit-content;
+  gap: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-accent-1);
+}
+
+.section button {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: var(--font-inter);
+  font-weight: 500;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.section button:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.section button.active {
+  color: var(--color-accent-1);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--glass-border);
+}
+
+.languageSelect {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  font-family: var(--font-inter);
+  margin-left: 0.5rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.languageSelect option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}

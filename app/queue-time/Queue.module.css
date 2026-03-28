@@ -1,0 +1,118 @@
+.queueMain {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-base);
+  /* Slight radial gradient for queue mode focus */
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.03) 0%, var(--color-base) 70%);
+  position: relative;
+  overflow: hidden;
+  padding: 0 5%;
+}
+
+.topBar {
+  position: absolute;
+  top: 2rem;
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+}
+
+.modeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-outfit);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 1px;
+}
+
+.accentText {
+  color: var(--color-accent-1);
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent-1);
+  box-shadow: 0 0 10px var(--color-accent-1);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.abortBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff5555;
+  font-family: var(--font-inter);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 8px;
+}
+
+.abortBtn:hover {
+  background: rgba(255, 50, 50, 0.2);
+  transform: translateY(-2px);
+}
+
+.typingContainer {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  z-index: 10;
+}
+
+.footerHint {
+  position: absolute;
+  bottom: 2rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  opacity: 0.5;
+}
+
+.abortSummary {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.abortSummary h2 {
+  font-size: 2rem;
+  font-family: var(--font-outfit);
+}
+
+.returnBtn {
+  margin-top: 1rem;
+  padding: 0.8rem 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.returnBtn:hover {
+  border-color: var(--color-accent-1);
+  color: var(--color-accent-1);
+}
